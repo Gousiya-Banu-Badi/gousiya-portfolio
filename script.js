@@ -1,61 +1,70 @@
-// JavaScript interactions: DOM selection, event listeners and conditions.
-const themeToggle = document.getElementById("themeToggle");
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-// Switch between dark and light colour themes.
-if (themeToggle) {
-  themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("light-theme");
-    themeToggle.textContent = document.body.classList.contains("light-theme") ? "☾" : "☼";
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("mainNav");
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "×" : "☰";
   });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+  }));
 }
 
-// Show or hide the navigation links on smaller screens.
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", function () {
-    mainNav.classList.toggle("open");
-  });
-}
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
-
-// Expand project information when a visitor selects a project card.
-const projectInfo = {
-  azure: {
-    type: "CLOUD & WEB HOSTING PROJECT",
-    title: "Azure VM & DNS Web Hosting",
-    overview: "This project involved creating a website and configuring an Azure virtual machine with DNS settings so the website could be hosted and reached through a domain name.",
-    role: "Worked as a team lead on the Azure VM and DNS configuration work, coordinating the project tasks and contributing to the website hosting setup.",
-    tools: "Microsoft Azure Virtual Machine, DNS configuration and website technologies.",
-    learning: "Gained practical exposure to cloud virtual machines, DNS concepts, website hosting and teamwork."
-  },
-  book: {
-    type: "PERSONAL LEARNING PROJECT",
-    title: "Book Chatbot Prototype",
-    overview: "A local Flask-based prototype where a user can choose a book and interact with its content through a chatbot-style interface.",
-    role: "Designed and developed the prototype, including the book-selection flow and the basic chat interface.",
-    tools: "Python, Flask, HTML and CSS.",
-    learning: "Practised connecting a Python web application with a user interface and organizing content for an interactive prototype."
-  }
-};
-const projectDetail = document.getElementById("projectDetail");
-document.querySelectorAll("[data-project]").forEach(function (card) {
-  card.addEventListener("click", function () {
-    const info = projectInfo[card.dataset.project];
-    if (!info || !projectDetail) return;
-    document.getElementById("detailType").textContent = info.type;
-    document.getElementById("detailTitle").textContent = info.title;
-    document.getElementById("detailOverview").textContent = info.overview;
-    document.getElementById("detailRole").textContent = info.role;
-    document.getElementById("detailTools").textContent = info.tools;
-    document.getElementById("detailLearning").textContent = info.learning;
-    projectDetail.hidden = false;
-    projectDetail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+// Accessible project detail expanders.
+document.querySelectorAll(".project-more").forEach(button => {
+  button.addEventListener("click", () => {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    panel.hidden = expanded;
+    button.querySelector("span").textContent = expanded ? "↗" : "↘";
   });
 });
-const closeProject = document.getElementById("closeProject");
-if (closeProject && projectDetail) {
-  closeProject.addEventListener("click", function () {
-    projectDetail.hidden = true;
+
+// Optional dark mode; preference stays in this browser only.
+const themeButton = document.getElementById("themeToggle");
+if (themeButton) {
+  const savedTheme = localStorage.getItem("gousiya-portfolio-theme");
+  if (savedTheme === "dark") document.body.classList.add("dark");
+  themeButton.addEventListener("click", () => {
+    const dark = document.body.classList.toggle("dark");
+    localStorage.setItem("gousiya-portfolio-theme", dark ? "dark" : "light");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.textContent = dark ? "☀" : "◐";
   });
 }
+
+// Reveal sections as they enter the viewport.
+const revealTargets = document.querySelectorAll(".section-heading, .about-main, .about-note, .skill-card, .experience-card, .project-card, .education-item");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => {
+    el.setAttribute("data-reveal", "");
+    observer.observe(el);
+  });
+} else {
+  revealTargets.forEach(el => el.classList.add("is-visible"));
+}
+
+// Reading progress indicator.
+const progress = document.getElementById("scrollProgress");
+function updateProgress() {
+  if (!progress) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();

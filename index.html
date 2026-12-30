@@ -1,19 +1,142 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Gousiya Banu Badi | Portfolio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="shell"><header class="header"><a class="brand" href="index.html"><span>GB</span> Gousiya<span class="gold">.</span></a><button class="menu" id="menuToggle">☰</button><nav id="mainNav"><a class="active" href="index.html">Home</a><a href="resume.html">Resume</a><a href="biodata.html">Bio-data</a><a href="#contact">Contact</a></nav><button class="theme" id="themeToggle">☼</button></header>
-<main><section class="hero"><div class="hero-copy"><p class="eyebrow">COMPUTER SCIENCE & ENGINEERING</p><h1>Curious mind.<br><em>Creative solutions.</em></h1><p class="lead">Hello, I'm <b>Gousiya Banu Badi</b> — a Computer Science Engineering student who enjoys exploring technology, building useful ideas and turning creativity into meaningful digital experiences.</p><div class="actions"><a class="btn" href="resume.html">Explore my profile ↗</a><a class="under" href="#about">Discover more ↓</a></div><p class="meta">PORTFOLIO · 2026 &nbsp; | &nbsp; BE · CSE · 5TH SEMESTER</p></div><div class="hero-art"><div class="frame"><div class="photo-placeholder"><img class="profile-photo" src="assets/profile-photo.jpg" alt="Portrait of Gousiya Banu Badi"></div><div class="caption">THE PERSON BEHIND THE CODE <span>✦</span></div></div><div class="float top">✦ &nbsp; Always learning<br><b>Always creating</b></div><div class="float bottom"><strong>05</strong> &nbsp; Semester<br><b>BE · CSE</b></div></div></section>
-<div class="ticker"><span>DESIGN-LED THINKING</span> ✦ <span>TECHNOLOGY-DRIVEN LEARNING</span> ✦ <span>PROBLEM-SOLVING MINDSET</span></div>
-<section class="section" id="about"><p class="eyebrow">01 — A LITTLE ABOUT ME</p><h2>Learning with purpose.<br><em>Growing with curiosity.</em></h2><div class="about-grid"><div><p class="large">I am a motivated Computer Science and Engineering student at Jain College of Engineering and Technology, Hubli. I enjoy learning how technology works and finding practical ways to use it.</p><p class="muted">My interests include software development, cloud computing and creative digital design. I believe consistent learning, hands-on practice and curiosity are important parts of becoming a capable technology professional.</p><a class="under" href="resume.html">More about my journey ↗</a></div><div class="facts"><p><b>A · Based in</b><br>Hubli, Karnataka</p><p><b>B · Currently studying</b><br>BE · Computer Science & Engineering</p><p><b>C · Curious about</b><br>Software · Cloud · Design</p></div></div></section>
-<section class="section skills"><p class="eyebrow">02 — WHAT I BRING</p><h2>Skills & <em>interests</em></h2><div class="cards"><article><span>01</span><div class="symbol">⌘</div><h3>Programming</h3><p>Python · Java</p></article><article><span>02</span><div class="symbol">◇</div><h3>Web technologies</h3><p>HTML · CSS · JavaScript (learning)</p></article><article><span>03</span><div class="symbol">☁</div><h3>Cloud computing</h3><p>Microsoft Azure</p></article><article><span>04</span><div class="symbol">✳</div><h3>Creative design</h3><p>Canva · Visual storytelling</p></article></div></section>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Gousiya Banu Badi — Computer Science Engineering student exploring cloud computing, Azure, AWS and software development.">
+  <title>Gousiya Banu Badi | Aspiring Cloud Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Gousiya home"><span class="brand-mark">GB</span><span>Gousiya Banu Badi</span></a>
+    <div class="header-controls"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+    <nav class="nav" id="mainNav">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
 
-<section class="quote"><div>“</div><blockquote>Every new skill begins with the courage to be a beginner.</blockquote><small>A NOTE TO MY FUTURE SELF</small></section>
-<section class="section" id="projects"><p class="eyebrow">03 — SELECTED WORK</p><h2>Learning by <em>building.</em></h2><p class="muted">Select a project to explore what was built and my contribution.</p><div class="projects">
-<button class="project-card" type="button" data-project="azure"><div class="project-art">☁ <small>AZURE VM · DNS</small></div><h3>Azure VM & DNS Web Hosting</h3><p>Website hosting using an Azure virtual machine and DNS configuration.</p><span class="project-open">VIEW PROJECT DETAILS ↗</span></button>
-<button class="project-card" type="button" data-project="book"><div class="project-art">✧ <small>FLASK · CHATBOT</small></div><h3>Book Chatbot Prototype</h3><p>A local prototype for selecting a book and interacting with its content.</p><span class="project-open">VIEW PROJECT DETAILS ↗</span></button>
-</div>
-<div class="project-detail" id="projectDetail" hidden aria-live="polite">
-<button class="detail-close" id="closeProject" type="button" aria-label="Close project details">×</button>
-<p class="eyebrow" id="detailType">PROJECT DETAILS</p><h3 id="detailTitle"></h3>
-<div class="detail-grid"><div><h4>PROJECT OVERVIEW</h4><p id="detailOverview"></p></div><div><h4>MY ROLE & CONTRIBUTION</h4><p id="detailRole"></p></div><div><h4>TOOLS & TECHNOLOGIES</h4><p id="detailTools"></p></div><div><h4>WHAT I LEARNED</h4><p id="detailLearning"></p></div></div>
-</div></section>
-<section class="contact" id="contact"><div><p class="eyebrow">LET'S CONNECT</p><h2>Good ideas begin<br><em>with a conversation.</em></h2></div><div><p class="muted">For academic collaboration, project discussions or professional connections:</p><a href="mailto:gousiyabadi@gmail.com">gousiyabadi@gmail.com ↗</a><a href="https://www.linkedin.com/in/gousiya-banu-badi-b6403b344" target="_blank" rel="noopener">LinkedIn profile ↗</a></div></section></main><footer><a class="brand" href="index.html"><span>GB</span> Gousiya<span class="gold">.</span></a><p>Designed with curiosity & built with code.</p><small>© 2026 · Gousiya Banu Badi</small></footer></div><script src="script.js"></script></body></html>
+  <main id="mainContent">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> COMPUTER SCIENCE & ENGINEERING</p>
+        <h1>Learning the cloud.<br><span>Building what’s next.</span></h1>
+        <p class="hero-lead">Hi, I'm <strong>Gousiya Banu Badi</strong> — a Computer Science Engineering student interested in cloud computing, infrastructure, networking and software development.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/gousiya-banu-badi-b6403b344" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="hero-meta"><span><i class="status-dot"></i> Open to learning opportunities</span><span>Hubli, Karnataka, India</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract cloud computing illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cloud-card">
+          <div class="cloud-icon"><svg viewBox="0 0 120 90" role="img" aria-label="Cloud"><path d="M31 69h59a19 19 0 0 0 1-38 31 31 0 0 0-59-5A22 22 0 0 0 31 69Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 45v29m-11-11 11 11 11-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="cloud-label">CLOUD COMPUTING</div>
+          <div class="cloud-caption">Learn · Build · Improve</div>
+        </div>
+        <div class="floating-chip chip-azure"><span class="chip-dot"></span> Microsoft Azure</div>
+        <div class="floating-chip chip-python"><span class="chip-dot"></span> Python</div>
+        <div class="floating-chip chip-network"><span class="chip-dot"></span> Networking</div>
+        <div class="visual-glow"></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Areas of interest">
+      <div><span>01</span> Cloud Computing</div><div><span>02</span> Infrastructure</div><div><span>03</span> Networking</div><div><span>04</span> Development</div>
+    </section>
+
+    <section class="section section-wrap" id="about">
+      <div class="section-heading"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br><span>Practical by choice.</span></h2></div>
+      <div class="about-grid">
+        <p class="about-main">I’m pursuing a degree in Computer Science and Engineering and gradually building my foundation in cloud technologies and programming. I enjoy learning how systems work, exploring infrastructure concepts and turning new knowledge into practical exercises.</p>
+        <div class="about-note"><span class="note-mark">“</span><p>My focus is on understanding the fundamentals, practising consistently and documenting what I learn.</p><span class="note-caption">MY LEARNING APPROACH</span></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="skills">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">MY TOOLKIT</p><h2>Skills & <span>technologies</span></h2><p class="section-intro">A growing toolkit. I’m continuing to strengthen these skills through coursework and hands-on practice.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Programming</h3><p>Python · Java</p></article>
+          <article class="skill-card"><div class="skill-icon">⌁</div><h3>Web technologies</h3><p>HTML · CSS · JavaScript (learning)</p></article>
+          <article class="skill-card"><div class="skill-icon">☁</div><h3>Cloud</h3><p>Microsoft Azure · AWS fundamentals</p></article>
+          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Tools</h3><p>GitHub · VS Code</p></article>
+          <article class="skill-card"><div class="skill-icon">◎</div><h3>Core interests</h3><p>Networking · DNS · Cloud infrastructure</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="experience">
+      <div class="section-heading"><p class="eyebrow">WHERE I'VE LEARNED</p><h2>Experience & <span>exposure</span></h2></div>
+      <article class="experience-card">
+        <div class="experience-date">STUDENT INTERNSHIP</div>
+        <div><h3>Athreya Technologies Pvt. Ltd.</h3><p class="muted">Practical exposure to cloud and IT infrastructure concepts</p><ul><li>Explored Microsoft Azure Virtual Machines and server management.</li><li>Gained exposure to DNS configuration, web hosting and networking concepts.</li><li>Developed familiarity with technical workflows and troubleshooting basics.</li></ul><p class="disclaimer">This section describes learning exposure; individual implementation details are being documented and verified.</p></div>
+      </article>
+    </section>
+
+    <section class="section section-tint" id="projects">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">LEARNING IN ACTION</p><h2>Projects & <span>practice</span></h2><p class="section-intro">I’m building a project portfolio carefully. Only verified, explainable work will be listed here as completed.</p></div>
+        <div class="projects-grid">
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-icon">MW</span><span class="project-status status-complete">COMPLETED PROJECT</span></div>
+            <p class="project-kicker">MACHINE LEARNING · WEB APPLICATION</p>
+            <h3>MilkWise — Milk Grading System</h3>
+            <p class="project-summary">A research-based milk quality analysis and product recommendation system that combines machine learning, label OCR and quality rules to help interpret packaged milk information.</p>
+            <div class="project-tags"><span>React + Vite</span><span>Flask</span><span>SQLite</span><span>Scikit-learn</span><span>Tesseract OCR</span></div>
+            <button class="project-more" type="button" aria-expanded="false" aria-controls="milkwiseDetails">Explore project details <span>↗</span></button>
+            <div class="project-details" id="milkwiseDetails" hidden>
+              <h4>What it includes</h4>
+              <ul><li>Milk packet label scanning with OCR to extract available product information.</li><li>Machine-learning-assisted milk grading and quality interpretation.</li><li>Product recommendations and comparison features.</li><li>User registration and login functionality.</li></ul>
+              <p><strong>Technology:</strong> React, Vite, Flask, SQLite, Pandas, scikit-learn and Tesseract OCR.</p>
+              <p class="project-note">The source-code repository will be linked here after it is published and checked.</p>
+            </div>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-icon">☁</span><span class="project-status status-learning">HANDS-ON CLOUD WORK</span></div>
+            <p class="project-kicker">MICROSOFT AZURE · NETWORKING</p>
+            <h3>Azure VM & DNS Web Hosting</h3>
+            <p class="project-summary">Hands-on learning work involving virtual machines, DNS configuration and hosting concepts on Microsoft Azure.</p>
+            <div class="project-tags"><span>Microsoft Azure</span><span>Virtual Machines</span><span>DNS</span><span>Networking</span></div>
+            <button class="project-more" type="button" aria-expanded="false" aria-controls="azureDetails">Explore project details <span>↗</span></button>
+            <div class="project-details" id="azureDetails" hidden>
+              <h4>Areas explored</h4>
+              <ul><li>Creating and understanding Azure virtual machine resources.</li><li>Learning DNS configuration and how domain names resolve.</li><li>Exploring web-hosting and basic networking concepts.</li></ul>
+              <p class="project-note">Presented as hands-on learning experience; detailed deployment evidence can be added when documented.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="education">
+      <div class="section-heading"><p class="eyebrow">MY ACADEMIC JOURNEY</p><h2>Education</h2></div>
+      <div class="education-list">
+        <article class="education-item"><div class="edu-year">2025 — 2028</div><div><h3>B.E. — Computer Science and Engineering</h3><p>Jain College of Engineering and Technology, Hubli</p><span>Currently pursuing · Expected graduation 2028</span></div></article>
+        <article class="education-item"><div class="edu-year">2022 — 2025</div><div><h3>Diploma — Computer Science and Engineering</h3><p>Anjuman Polytechnic, Hubli</p><span>CGPA: 8.73</span></div></article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-inner">
+        <p class="eyebrow">LET'S CONNECT</p><h2>Always open to <span>learning together.</span></h2>
+        <p class="contact-copy">Interested in cloud computing, technology projects or beginner-friendly collaboration? Feel free to connect.</p>
+        <div class="contact-actions">
+          <a class="button button-light" href="mailto:gousiyabadi@gmail.com">Email me ↗</a>
+          <a class="button button-outline-light" href="https://www.linkedin.com/in/gousiya-banu-badi-b6403b344" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="button button-outline-light" href="https://github.com/Gousiya-Banu-Badi" target="_blank" rel="noopener">GitHub · @Gousiya-Banu-Badi ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">GB</span><span>Gousiya Banu Badi</span></a><span>Learning, building and growing in technology.</span><span>© <span id="year"></span> Gousiya Banu Badi</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
